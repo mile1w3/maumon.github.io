@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f8f5" />
+  <title>오늘의 건강 길잡이</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="오늘의 건강 길잡이 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27S4.5 20.2 4.5 11.8A6.1 6.1 0 0 1 16 9.1a6.1 6.1 0 0 1 11.5 2.7C27.5 20.2 16 27 16 27Z"/><path d="M10 16h4l2-4 3 8 2-4h2"/></svg></span>
+      <span>마음온 <span class="brand-light">헬스케어</span></span>
+    </a>
+    <nav aria-label="주 메뉴"><a class="active" href="#check">증상 체크</a><a href="#guide">이용 안내</a></nav>
+    <a class="header-cta" href="#check">건강 상담 시작 <span>↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> YOUR EVERYDAY HEALTH COMPANION</div>
+        <h1 id="hero-title">몸이 보내는 신호,<br /><em>함께 살펴볼까요?</em></h1>
+        <p class="hero-desc">지금 느끼는 증상을 편하게 적어주세요.<br />가능성을 살펴보고, 일상에서 참고할 정보를 안내해 드려요.</p>
+        <a class="hero-link" href="#check">증상 체크 시작하기 <span>↓</span></a>
+        <div class="trust-row"><div class="avatar-stack"><i>✳</i><i>♡</i><i>+</i></div><span><b>언제든 편하게</b> 내 건강을 살펴보세요</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun-disc"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="plant plant-left"><i></i><i></i><i></i><b></b></div><div class="plant plant-right"><i></i><i></i><i></i><b></b></div>
+        <div class="person"><div class="hair"></div><div class="face"><i class="eye eye-left"></i><i class="eye eye-right"></i><i class="smile"></i></div><div class="neck"></div><div class="body"></div><div class="arm"></div><div class="hand"></div></div>
+        <div class="spark spark-a">✳</div><div class="spark spark-b">✦</div>
+        <div class="float-card"><span class="float-icon">♡</span><span>오늘도<br /><b>나를 돌보는 시간</b></span><span class="float-dot"></span></div>
+        <div class="art-caption">LISTEN TO YOUR BODY <span>✳</span></div>
+      </div>
+    </section>
+
+    <section class="check-section" id="check">
+      <div class="section-heading"><div><div class="eyebrow"><span></span> PERSONAL HEALTH CHECK</div><h2>어디가 불편하신가요?</h2><p>증상을 구체적으로 알려주시면 더 알맞은 정보를 찾는 데 도움이 돼요.</p></div><div class="step-badge"><span>01</span> / 02</div></div>
+      <div class="check-grid">
+        <form class="symptom-card" id="symptom-form">
+          <div class="card-top"><span class="number">01</span><span class="card-label">FREE-TEXT HEALTH QUESTIONNAIRE</span><span class="optional">주관식 문진</span></div>
+          <label for="symptoms">어떤 증상이 가장 불편한가요?</label>
+          <p class="field-hint">진단에 도움이 되도록 아래 질문에 문장으로 답해 주세요. 선택 항목은 없습니다.</p>
+          <div class="questionnaire">
+            <label for="symptoms">1. 증상의 종류와 부위 <span>필수</span></label>
+            <textarea id="symptoms" name="symptoms" maxlength="800" placeholder="예: 머리가 아프고, 특히 오른쪽 관자놀이가 지끈거려요." required></textarea>
+            <label for="onset">2. 언제 시작됐고 어떻게 변했나요? <span>필수</span></label>
+            <textarea id="onset" maxlength="400" placeholder="예: 어제 오후에 시작됐고 밤부터 더 심해졌어요." required></textarea>
+            <label for="severity">3. 얼마나 심하고, 일상에 어떤 영향이 있나요?</label>
+            <textarea id="severity" maxlength="400" placeholder="예: 통증은 꽤 심해서 잠을 깨고, 평소처럼 일하기 어려워요."></textarea>
+            <label for="associated">4. 함께 나타나는 증상이나 괜찮은 점은 무엇인가요?</label>
+            <textarea id="associated" maxlength="500" placeholder="예: 열이나 구토는 없지만 빛을 보면 더 아파요. 물은 마실 수 있어요."></textarea>
+            <label for="history">5. 최근 복용한 약, 알레르기, 질환, 임신·수유 등 참고할 내용이 있나요?</label>
+            <textarea id="history" maxlength="500" placeholder="예: 오늘 감기약을 먹었어요. 페니실린 알레르기가 있고, 다른 질환은 없어요."></textarea>
+          </div>
+          <div class="textarea-bottom"><span id="char-count">0 / 2600</span><span>🔒 입력 내용은 이 기기에서만 처리돼요</span></div>
+          <div class="extra-fields">
+            <label class="mini-field"><span>연령대 (참고)</span><select id="age"><option value="">선택하지 않음</option><option>영유아 (만 6세 미만)</option><option>어린이·청소년 (만 6~18세)</option><option>성인 (만 19~64세)</option><option>고령자 (만 65세 이상)</option></select></label>
+          </div>
+          <div class="checkbox-row"><input type="checkbox" id="risk" /><label for="risk">임신·수유 중이거나, 만성질환이 있거나, 복용 중인 약이 있어요.</label></div>
+          <button class="submit-button" type="submit">문진 정보 분석하기 <span>→</span></button>
+          <div class="form-note"><span>ⓘ</span> 이 서비스는 의료 진단이나 처방을 대신하지 않아요.</div>
+        </form>
+        <aside class="side-column">
+          <div class="emergency-card"><div class="emergency-icon">＋</div><div><b>지금 바로 확인해 주세요</b><p>아래 증상이 있다면 체크를 진행하지 말고<br /><strong>119 또는 가까운 응급실</strong>을 이용하세요.</p><div class="emergency-list"><span>호흡 곤란</span><span>가슴 통증</span><span>의식 저하</span><span>갑작스러운 마비</span></div></div></div>
+          <div class="privacy-card"><div class="privacy-icon">⌁</div><div><b>내 정보는 안전하게</b><p>작성하신 내용은 서버로 전송되지 않으며,<br />이 브라우저 안에서만 분석됩니다.</p></div><span class="lock">◈</span></div>
+          <div class="help-card"><span class="help-spark">✳</span><b>어떻게 적으면 좋을까요?</b><p>“배가 아파요”보다 <strong>“어제 저녁부터 배꼽 주변이 콕콕 아프고, 식사 후 더 심해져요”</strong>처럼 구체적으로 적어주시면 도움이 돼요.</p><a href="#guide">작성 팁 보기 <span>↗</span></a></div>
+        </aside>
+      </div>
+    </section>
+    <section class="results-section" id="results" hidden aria-live="polite"></section>
+    <section class="guide-section" id="guide"><div class="guide-title"><div class="eyebrow"><span></span> HOW IT WORKS</div><h2>나를 돌보는 세 단계</h2></div><div class="guide-steps"><article><span>01</span><div class="guide-symbol">✎</div><h3>증상을 적어요</h3><p>몸의 불편함을 편하게<br />문장으로 남겨주세요.</p></article><article><span>02</span><div class="guide-symbol">⌕</div><h3>가능성을 살펴봐요</h3><p>증상과 관련될 수 있는<br />일반적인 정보를 확인해요.</p></article><article><span>03</span><div class="guide-symbol">♡</div><h3>다음 단계를 안내해요</h3><p>자가 관리와 약 선택 시<br />참고할 주의사항을 확인해요.</p></article></div></section>
+  </main>
+  <footer><a class="brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M16 27S4.5 20.2 4.5 11.8A6.1 6.1 0 0 1 16 9.1a6.1 6.1 0 0 1 11.5 2.7C27.5 20.2 16 27 16 27Z"/><path d="M10 16h4l2-4 3 8 2-4h2"/></svg></span><span>마음온 <span class="brand-light">헬스케어</span></span></a><span>건강한 일상을 위한 작은 안내</span><span>© 2026 마음온 헬스케어</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

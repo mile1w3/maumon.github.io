@@ -1,0 +1,12 @@
+{
+  "name": "maeumon-health-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free-text symptom information demo with Gemini and a medicine reference workbook",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}

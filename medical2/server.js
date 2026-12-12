@@ -4,9 +4,30 @@ const path = require('node:path');
 
 const root = __dirname;
 const port = Number(process.env.PORT || 8080);
+const host = process.env.HOST || '127.0.0.1';
 const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
 const fallbackModel = process.env.GEMINI_FALLBACK_MODEL || 'gemini-3.7-flash';
 const mime = {'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml'};
+const requestTimes = new Map();
+const requestWindowMs = 60_000;
+const requestLimit = 5;
+
+function isRateLimited(req) {
+  const forwarded = req.headers['x-forwarded-for'];
+  const client = (typeof forwarded === 'string' ? forwarded.split(',')[0].trim() : '') || req.socket.remoteAddress || 'unknown';
+  const now = Date.now();
+  const recent = (requestTimes.get(client) || []).filter((time) => now - time < requestWindowMs);
+  if (recent.length >= requestLimit) {
+    requestTimes.set(client, recent);
+    return true;
+  }
+  recent.push(now);
+  requestTimes.set(client, recent);
+  if (requestTimes.size > 5000) {
+    for (const [key, times] of requestTimes) if (times.every((time) => now - time >= requestWindowMs)) requestTimes.delete(key);
+  }
+  return false;
+}
 
 // Read a local, ignored .env file without adding a dependency.
 const envFile = path.join(root, '.env');
@@ -39,6 +60,7 @@ function readJson(req, maxBytes = 30000) {
 
 async function assess(req, res) {
   if (!process.env.GEMINI_API_KEY) return sendJson(res, 503, {error:'Gemini API 키가 설정되지 않았습니다. 프로젝트의 .env 파일을 확인해 주세요.'});
+  if (isRateLimited(req)) return sendJson(res, 429, {error:'요청이 잠시 많습니다. 1분 뒤 다시 시도해 주세요.'});
   let input;
   try { input = await readJson(req); } catch (error) { return sendJson(res, 400, {error:error.message}); }
   const answers = input.answers || {};
@@ -51,7 +73,7 @@ async function assess(req, res) {
     const requestBody = JSON.stringify({
         systemInstruction:{parts:[{text:'당신은 의료 진단자가 아닌 건강 정보 안내자입니다. 안전을 최우선으로 하고, 진단 확정·처방·용량 지시를 하지 마세요. 제공된 엑셀 데이터에만 근거해 증상 분류를 연결하세요.'}]},
         contents:[{role:'user',parts:[{text:prompt}]}],
-        generationConfig:{responseMimeType:'application/json',temperature:0.2}
+        generationConfig:{responseMimeType:'application/json',temperature:0.2,maxOutputTokens:1200}
     });
     let upstream;
     let body;
@@ -108,4 +130,4 @@ const server = http.createServer(async (req, res) => {
   });
 });
 
-server.listen(port, '127.0.0.1', () => console.log(`Health guide available at http://localhost:${port}`));
+server.listen(port, host, () => console.log(`Health guide available at http://${host}:${port}`));

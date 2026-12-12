@@ -58,7 +58,7 @@
             <label for="history">5. 최근 복용한 약, 알레르기, 질환, 임신·수유 등 참고할 내용이 있나요?</label>
             <textarea id="history" maxlength="500" placeholder="예: 오늘 감기약을 먹었어요. 페니실린 알레르기가 있고, 다른 질환은 없어요."></textarea>
           </div>
-          <div class="textarea-bottom"><span id="char-count">0 / 2600</span><span>🔒 입력 내용은 이 기기에서만 처리돼요</span></div>
+          <div class="textarea-bottom"><span id="char-count">0 / 2600</span><span>🔒 분석을 위해 문진이 서버와 Gemini API로 전송돼요</span></div>
           <div class="extra-fields">
             <label class="mini-field"><span>연령대 (참고)</span><select id="age"><option value="">선택하지 않음</option><option>영유아 (만 6세 미만)</option><option>어린이·청소년 (만 6~18세)</option><option>성인 (만 19~64세)</option><option>고령자 (만 65세 이상)</option></select></label>
           </div>
@@ -68,7 +68,7 @@
         </form>
         <aside class="side-column">
           <div class="emergency-card"><div class="emergency-icon">＋</div><div><b>지금 바로 확인해 주세요</b><p>아래 증상이 있다면 체크를 진행하지 말고<br /><strong>119 또는 가까운 응급실</strong>을 이용하세요.</p><div class="emergency-list"><span>호흡 곤란</span><span>가슴 통증</span><span>의식 저하</span><span>갑작스러운 마비</span></div></div></div>
-          <div class="privacy-card"><div class="privacy-icon">⌁</div><div><b>내 정보는 안전하게</b><p>작성하신 내용은 서버로 전송되지 않으며,<br />이 브라우저 안에서만 분석됩니다.</p></div><span class="lock">◈</span></div>
+          <div class="privacy-card"><div class="privacy-icon">⌁</div><div><b>문진 정보 처리 안내</b><p>작성하신 내용은 분석을 위해 이 서버를 거쳐 Gemini API로 전송됩니다.<br />민감한 개인정보는 입력하지 마세요.</p></div><span class="lock">◈</span></div>
           <div class="help-card"><span class="help-spark">✳</span><b>어떻게 적으면 좋을까요?</b><p>“배가 아파요”보다 <strong>“어제 저녁부터 배꼽 주변이 콕콕 아프고, 식사 후 더 심해져요”</strong>처럼 구체적으로 적어주시면 도움이 돼요.</p><a href="#guide">작성 팁 보기 <span>↗</span></a></div>
         </aside>
       </div>
